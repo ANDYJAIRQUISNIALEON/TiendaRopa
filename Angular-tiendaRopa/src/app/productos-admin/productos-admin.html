@@ -1,0 +1,144 @@
+<h1>Gestión de Productos</h1>
+
+<div *ngIf="errorMensaje" class="alert alert-light border">
+  {{ errorMensaje }}
+</div>
+
+<div class="row">
+  <!-- Formulario -->
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>{{ productoEditadoId === null ? 'Nuevo Producto' : 'Editar Producto' }}</h5>
+
+      <div class="mb-2">
+        <label class="form-label">Nombre</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="nuevoNombre"
+          name="nombre"
+        />
+      </div>
+
+      <div class="mb-2">
+        <label class="form-label">Descripción</label>
+        <textarea
+          class="form-control"
+          [(ngModel)]="nuevaDescripcion"
+          name="descripcion"
+        ></textarea>
+      </div>
+
+      <div class="mb-2">
+        <label class="form-label">Precio</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="nuevoPrecio"
+          name="precio"
+        />
+      </div>
+
+      <div class="mb-2">
+        <label class="form-label">Stock</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="nuevoStock"
+          name="stock"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Imagen</label>
+        <input
+          type="file"
+          class="form-control"
+          accept="image/*"
+          (change)="onArchivoSeleccionado($event)"
+        />
+      </div>
+
+      <button
+        class="btn btn-dark w-100"
+        (click)="guardarProducto()"
+      >
+        {{ productoEditadoId === null ? 'Agregar' : 'Guardar cambios' }}
+      </button>
+
+      <button
+        *ngIf="productoEditadoId !== null"
+        class="btn btn-outline-secondary w-100 mt-2"
+        (click)="limpiarFormulario()"
+      >
+        Cancelar edición
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="col-md-8">
+    <table class="table table-bordered align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Imagen</th>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let producto of productos">
+          <td>{{ producto.id }}</td>
+
+          <td>
+            <img
+              *ngIf="producto.imagenUrl"
+              [src]="obtenerUrlImagen(producto.imagenUrl)"
+              width="50"
+              alt="Imagen del producto"
+              style="cursor: pointer;"
+              (click)="abrirModalImagen(producto.imagenUrl)"
+            />
+            <span *ngIf="!producto.imagenUrl">
+              Sin imagen
+            </span>
+          </td>
+
+          <td>{{ producto.nombre }}</td>
+
+          <td>{{ producto.precio | currency }}</td>
+
+          <td>{{ producto.stock }}</td>
+
+          <td>
+            <button
+              class="btn btn-sm btn-outline-dark me-1"
+              (click)="editarProducto(producto)"
+            >
+              Editar
+            </button>
+
+            <button
+              class="btn btn-sm btn-outline-danger"
+              (click)="eliminarProducto(producto.id)"
+            >
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal de imagen -->
+<div *ngIf="imagenModalUrl" class="modal-overlay" (click)="cerrarModalImagen()">
+  <div class="modal-contenido" (click)="$event.stopPropagation()">
+    <button class="btn-cerrar" (click)="cerrarModalImagen()">✕</button>
+    <img [src]="imagenModalUrl" class="imagen-grande" />
+  </div>
+</div>

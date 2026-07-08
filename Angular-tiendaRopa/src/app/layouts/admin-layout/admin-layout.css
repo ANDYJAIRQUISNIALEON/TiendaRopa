@@ -1,0 +1,8 @@
+.admin-container {
+  display: flex;
+}
+
+.admin-contenido {
+  flex: 1;
+  padding: 20px;
+}

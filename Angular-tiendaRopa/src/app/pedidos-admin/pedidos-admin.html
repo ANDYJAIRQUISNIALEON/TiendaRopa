@@ -1,0 +1,150 @@
+<h1>Gestión de Pedidos</h1>
+
+<div *ngIf="errorMensaje" class="alert alert-light border">
+  {{ errorMensaje }}
+</div>
+
+<div class="row">
+  <!-- Formulario para crear pedido -->
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>Nuevo Pedido</h5>
+
+      <div class="mb-2">
+        <label class="form-label">Buscar cliente por cédula</label>
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="cedulaBuscada"
+            placeholder="1234567890"
+          />
+          <button class="btn btn-outline-dark" (click)="buscarUsuarioPorCedula()">Buscar</button>
+        </div>
+        <div *ngIf="usuarioEncontrado" class="mt-2 text-success">
+          <i class="bi bi-check-circle-fill"></i> {{ usuarioEncontrado.nombre }}
+        </div>
+      </div>
+
+      <div class="mb-2">
+        <label class="form-label">Producto</label>
+        <select class="form-select" [(ngModel)]="idProductoSeleccionado">
+          <option *ngFor="let producto of productos" [value]="producto.id">
+            {{ producto.nombre }} — {{ producto.precio | currency }}
+          </option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Cantidad</label>
+        <input type="number" class="form-control" min="1" [(ngModel)]="cantidadSeleccionada" />
+      </div>
+
+      <button class="btn btn-outline-dark w-100 mb-3" (click)="agregarAlCarrito()">
+        + Agregar producto
+      </button>
+
+      <!-- Carrito -->
+      <div *ngIf="carrito.length > 0">
+        <table class="table table-sm">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cant.</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of carrito">
+              <td>{{ item.nombre }}</td>
+              <td>{{ item.cantidad }}</td>
+              <td>{{ item.precio * item.cantidad | currency }}</td>
+              <td>
+                <button
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="quitarDelCarrito(item.idProducto)"
+                >
+                  ✕
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="text-end fw-bold">Total: {{ totalCarrito() | currency }}</p>
+
+        <button class="btn btn-dark w-100" (click)="crearPedido()">Confirmar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla de pedidos existentes -->
+  <div class="col-md-8">
+    <table class="table table-bordered align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Estado</th>
+          <th>Total</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pedido of pedidos">
+          <td>{{ pedido.id }}</td>
+          <td>{{ nombreUsuario(pedido.idUsuario) }}</td>
+          <td>
+            <select
+              class="form-select form-select-sm"
+              [ngModel]="pedido.estado"
+              (ngModelChange)="cambiarEstado(pedido, $event)"
+            >
+              <option value="pendiente">Pendiente</option>
+              <option value="enviado">Enviado</option>
+              <option value="entregado">Entregado</option>
+            </select>
+          </td>
+          <td>{{ pedido.total | currency }}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-dark me-1" (click)="verDetalle(pedido)">
+              Ver detalle
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="eliminarPedido(pedido.id)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal de detalle -->
+<div *ngIf="detalleAbierto" class="modal-overlay" (click)="cerrarDetalle()">
+  <div class="modal-contenido" (click)="$event.stopPropagation()">
+    <button class="btn-cerrar" (click)="cerrarDetalle()">✕</button>
+
+    <h5>Detalle del pedido #{{ pedidoSeleccionado?.id }}</h5>
+
+    <table class="table table-sm mt-3">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Precio unit.</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let detalle of detallesPedido">
+          <td>{{ nombreProducto(detalle.idProducto) }}</td>
+          <td>{{ detalle.cantidad }}</td>
+          <td>{{ detalle.precioUnitario | currency }}</td>
+          <td>{{ detalle.cantidad * detalle.precioUnitario | currency }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

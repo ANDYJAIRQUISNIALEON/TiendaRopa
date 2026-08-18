@@ -1,46 +1,72 @@
-<div class="container d-flex justify-content-center align-items-center min-vh-100">
-  <div class="card p-4 shadow-sm" style="width: 100%; max-width: 380px;">
-
-    <h3 class="text-center mb-4">Iniciar Sesión</h3>
-
-    <div *ngIf="errorMensaje" class="alert alert-light border text-center py-2">
-      {{ errorMensaje }}
+<div class="login-layout">
+  <!-- ===== IZQUIERDA: sidebar con imagen ===== -->
+  <div class="login-sidebar">
+    <!-- espacio para tu logo -->
+    <div class="sidebar-logo">
+      <img src="/img1__/Logo_Leon.png" alt="Logo" />
+      <!-- aquí luego pones tu <img src="..."> -->
     </div>
 
-    <form (ngSubmit)="iniciarSesion()">
+    <!-- texto de la marca -->
+    <div class="sidebar-frase">
+      <p>El estilo se construye con detalle.</p>
+    </div>
 
-      <div class="mb-3">
-        <label class="form-label">Correo</label>
-        <input
-          type="email"
-          class="form-control"
-          [(ngModel)]="correo"
-          name="correo"
-          placeholder="ejemplo@correo.com"
-        />
+    <!-- botón opcional -->
+    <div class="sidebar-boton">
+      <button type="button" class="btn-sidebar">Conocé nuestra historia</button>
+    </div>
+  </div>
+
+  <!-- ===== DERECHA: formulario ===== -->
+  <div class="login-derecha">
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+      <div class="contenedor-formulario">
+        <h3>Iniciar sesión para descubrir tu próximo outfit</h3>
+        <p class="subtitulo">Ingresa tus credenciales a continuación</p>
+
+        <form (ngSubmit)="iniciarSesion()">
+          <div class="campo-formulario">
+            <label>Correo</label>
+            <input
+              type="email"
+              [(ngModel)]="correo"
+              name="correo"
+              placeholder="ejemplo@correo.com"
+            />
+            <p *ngIf="errorMensaje" class="mensaje-error">{{ errorMensaje }}</p>
+          </div>
+
+          <div class="campo-formulario">
+            <label>Contraseña</label>
+            <input
+              [type]="mostrarContrasena ? 'text' : 'password'"
+              [(ngModel)]="contrasena"
+              name="contrasena"
+              placeholder="••••••••"
+            />
+          </div>
+
+          <div class="campo-checkbox">
+            <input
+              type="checkbox"
+              [(ngModel)]="mostrarContrasena"
+              name="mostrarContrasena"
+              id="verContrasena"
+            />
+            <label for="verContrasena">Ver contraseña</label>
+          </div>
+
+          <div class="contenedor-boton">
+            <button type="submit" class="boton-ingresar">Iniciar sesión</button>
+          </div>
+        </form>
+
+        <p class="texto-registro">
+          ¿No tienes cuenta?
+          <a routerLink="/registro">Regístrate aquí</a>
+        </p>
       </div>
-
-      <div class="mb-3">
-        <label class="form-label">Contraseña</label>
-        <input
-          type="password"
-          class="form-control"
-          [(ngModel)]="contrasena"
-          name="contrasena"
-          placeholder="••••••••"
-        />
-      </div>
-
-      <button type="submit" class="btn btn-dark w-100 mt-2">
-        Ingresar
-      </button>
-
-    </form>
-
-    <p class="text-center mt-3 mb-0">
-      ¿No tienes cuenta?
-      <a routerLink="/registro">Regístrate aquí</a>
-    </p>
-
+    </div>
   </div>
 </div>

@@ -1,0 +1,11 @@
+<section class="beneficios-section">
+  <div class="beneficios">
+    <div class="beneficio-item" *ngFor="let b of beneficios">
+      <div class="beneficio-texto">
+        <h3>{{ b.titulo }}</h3>
+        <p>{{ b.descripcion }}</p>
+      </div>
+      <img [src]="'img1/' + b.imagen" [alt]="b.titulo">
+    </div>
+  </div>
+</section>

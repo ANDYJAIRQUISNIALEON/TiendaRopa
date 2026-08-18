@@ -1,0 +1,128 @@
+/*div de tamaño de el carrusel. */
+.carrusel-principal {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+}
+.imagen-slide {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.btn-comprar-ahora {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  padding: 13px 39px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.4s ease, border-color 0.4s ease;
+}
+
+.btn-flotante {
+  position: absolute;
+  bottom: 20%;
+  left: 76%;
+  transform: translate(-50%, 0%);
+  z-index: 3;
+}
+
+.btn-comprar-ahora span {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-comprar-ahora::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.btn-comprar-ahora:hover {
+  color: #000;
+  border-color: #fff;
+}
+
+.btn-comprar-ahora:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+
+
+/* Efecto de los < > para cambiar las imagenes*/
+.flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: #000;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 3;
+}
+
+.flecha:hover {
+  background: #fff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.flecha-izquierda {
+  left: 24px;
+}
+
+.flecha-derecha {
+  right: 24px;
+}
+
+/*Efecto de los punto para poder cambiar las imagenes del carrusel.*/
+.puntos {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.punto:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.punto.activo {
+  background: #fff;
+  transform: scale(1.3);
+}

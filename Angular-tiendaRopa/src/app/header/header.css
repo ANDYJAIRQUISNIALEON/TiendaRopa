@@ -1,29 +1,40 @@
 /* ===== BARRA SUPERIOR (Redes /promo)*/
 .barra-descuento {
-  display: flex;
+  display: flex;    /*Es el div de hasta arriba que agrupa los iconos de redes el mensaje con el ts y el contactanos.*/
   align-items: center;
   justify-content: center;
   background-color: #000;
-  padding: 12px 24px;
+  padding: 8px 24px;
 }
 
 .barra-iconos {
   color: #ffffff;
   display: flex;
   gap: 15px;
-  font-size: 16px;
+  font-size: 18px;
   flex: 1;              /* ocupa el mismo espacio que barra-espacio */
   margin-left: 32px;     /* separación del borde izquierdo */
 }
+
 .barra-iconos i {
   cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.barra-iconos i:hover {
+  transform: translateY(-4px);
 }
 
 .barra-texto p {
   color: #ffffff;
   margin: 0;
   font-size: 12px;
-  letter-spacing: 4px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+::ng-deep .barra-texto span {
+  font-weight: 900;
+  color: #FF0000;
 }
 
 .barra-espacio {
@@ -81,6 +92,7 @@
   display: flex;
   justify-content: center;
   gap: 35px;
+  margin-bottom: 1rem;
 }
 
 .menu-navegacion a {

@@ -1,0 +1,24 @@
+<div class="carrusel-principal">
+  <img [src]="imagenes[indexActual]" alt="Banner promocional" class="imagen-slide" />
+
+  <button class="btn-comprar-ahora btn-flotante">
+    <span>{{ textoBoton }}</span>
+  </button>
+
+  <button class="flecha flecha-izquierda" (click)="anterior()" aria-label="Anterior">
+    <i class="bi bi-chevron-left"></i>
+  </button>
+  <button class="flecha flecha-derecha" (click)="siguiente()" aria-label="Siguiente">
+    <i class="bi bi-chevron-right"></i>
+  </button>
+
+  <!-- Puntos indicadores -->
+  <div class="puntos">
+    <span
+      *ngFor="let img of imagenes; let i = index"
+      class="punto"
+      [class.activo]="i === indexActual"
+      (click)="irA(i)"
+    ></span>
+  </div>
+</div>

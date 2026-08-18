@@ -1,0 +1,46 @@
+
+/*Div seccion de Beneficios*/
+.beneficios-section {
+  padding: 3rem 1rem;
+}
+
+.beneficios {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+}
+
+.beneficio-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+  padding: 0 20px;
+  border-right: 1px solid #ddd;
+}
+
+.beneficio-item:last-child {
+  border-right: none;
+}
+
+.beneficio-texto h3 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.5px;
+}
+
+.beneficio-texto p {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.beneficio-item img {
+  width: 59px;
+  height: 59px;
+}

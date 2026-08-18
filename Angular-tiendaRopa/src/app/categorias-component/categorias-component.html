@@ -1,0 +1,16 @@
+<!-- Sección Hombre/Mujer/Jóvenes/Niños -->
+<section class="seccion-categorias">
+  <div class="contenedor-categorias">
+    <div
+      class="tarjeta-categoria"
+      *ngFor="let categoria of categorias"
+      (click)="verColeccion(categoria)"
+    >
+      <img [src]="categoria.imagen" [alt]="categoria.nombre" class="imagen-categoria" />
+      <div class="capa-oscura">
+        <h2 class="titulo-categoria">{{ categoria.nombre }}</h2>
+        <button class="btn-generico"><span>VER COLECCIÓN</span></button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,4 +1,192 @@
-.card {
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
+/* ===== LAYOUT GENERAL ===== */
+.login-layout {
+  display: flex;
+  min-height: 100vh;/* ocupa al menos toda la altura de la pantalla, pero puede crecer si el contenido es más alto */
+}
+
+/* ===== IZQUIERDA ===== */
+
+.login-sidebar {
+  width: 35%; /* Tamaño de lado izquierda */
+  flex-shrink: 0; /* evita que se encoja si falta espacio */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background:
+    linear-gradient(to bottom, rgba(20,21,28,0.3) 0%, rgba(20,21,28,0.85) 100%),
+    url('/img1/roar_leon.png');
+  background-size: cover; /* la imagen cubre todo el contenedor*/
+  background-position: top;
+  background-color: #14151c; 
+}
+
+.sidebar-logo {
+  width: 200px;
+  height: 200px;
+  margin-bottom: 30px;
+}
+
+.sidebar-logo img {
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+  filter: brightness(0) invert(1);
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.sidebar-frase {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sidebar-frase p {
+  color: white;
+}
+
+.sidebar-boton {
+  margin-bottom: 0;
+}
+
+.btn-sidebar {
+  position: relative;
+  padding: 14px 40px;
+  background-color: transparent;
+  border: 1px solid #C41E3A;
+  color: #C41E3A;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  border-radius: 0;
+  overflow: hidden; /* clave: esconde el "relleno" hasta que se active */
+  cursor: pointer;
+  transition: color 0.4s ease;
+  z-index: 1; /* asegura que el texto quede arriba del relleno */
+}
+
+.btn-sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%; /* arranca escondido a la izquierda */
+  width: 100%;
+  height: 100%;
+  background-color: #C41E3A;
+  transition: left 0.4s ease; /* la animación de "deslizar" */
+  z-index: -1; /* atrás del texto */
+}
+
+.btn-sidebar:hover {
+  color: white; /* el texto pasa a blanco cuando el fondo rojo lo cubre */
+}
+
+.btn-sidebar:hover::before {
+  left: 0; /* se desliza y cubre todo el botón */
+}
+
+/* ===== DERECHA ===== */
+
+.login-derecha {
+  width: 65%;
+  flex-shrink: 0; /* opcional, pero evita sorpresas */
+}
+
+/* ===== Contenedor del formulario ===== */
+.contenedor-formulario {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  padding-top: 4rem;
+}
+
+.contenedor-formulario h3 {
+  font-size: 32px;
+  font-weight: 500;
+  text-align: left;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.contenedor-formulario .subtitulo {
+  color: #333;
+  font-size: 15px;
+  margin-bottom: 3.5rem;
+}
+
+/* ===== Campos de texto ===== */
+.campo-formulario {
+  margin-bottom: 20px;
+}
+
+.campo-formulario label {
+  display: block;
+  font-size: 14px;
+  color: #333;
+}
+
+.campo-formulario input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  padding: 8px 0;
+  font-size: 15px;
+  outline: none;
+  background: transparent;
+  transition: border-color 0.3s ease;
+}
+
+.campo-formulario input:focus {
+  border-bottom: 1px solid #000;
+}
+
+.mensaje-error {
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* ===== Checkbox "Ver contraseña" ===== */
+.campo-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.campo-checkbox input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: #1a1a1a;
+}
+
+.campo-checkbox label {
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+}
+
+/* ===== Botón de ingreso ===== */
+.contenedor-boton {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.boton-ingresar {
+  display: flex;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  padding: 7px 35px;
+  font-size: 20px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.texto-registro {
+  text-align: center;
+  margin-top: 20px;
 }

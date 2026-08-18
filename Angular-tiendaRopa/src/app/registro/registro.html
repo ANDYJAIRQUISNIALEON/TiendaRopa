@@ -1,6 +1,5 @@
 <div class="container d-flex justify-content-center align-items-center min-vh-100">
-  <div class="card p-4 shadow-sm" style="width: 100%; max-width: 380px;">
-
+  <div class="card p-4 shadow-sm" style="width: 100%; max-width: 380px">
     <h3 class="text-center mb-4">Crear Cuenta</h3>
 
     <div *ngIf="errorMensaje" class="alert alert-light border text-center py-2">
@@ -8,7 +7,6 @@
     </div>
 
     <form (ngSubmit)="registrar()">
-
       <div class="mb-3">
         <label class="form-label">Nombre</label>
         <input
@@ -54,16 +52,11 @@
         />
       </div>
 
-      <button type="submit" class="btn btn-dark w-100 mt-2">
-        Registrarme
-      </button>
-
+      <button type="submit" class="btn btn-dark w-100 mt-2">Registrarme</button>
     </form>
-
     <p class="text-center mt-3 mb-0">
       ¿Ya tienes cuenta?
       <a routerLink="/login">Inicia sesión aquí</a>
     </p>
-
   </div>
 </div>

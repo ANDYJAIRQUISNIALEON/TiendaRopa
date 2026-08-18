@@ -4,11 +4,14 @@ import { CommonModule } from '@angular/common';
 import { Header } from '../header/header';
 import { ProductoService } from '../services/producto.service';
 import { Producto } from '../models/producto';
+import { CarruselPrincipal } from '../carrusel-principal/carrusel-principal';
+import { BeneficiosCompra } from "../beneficios-compra/beneficios-compra";
+import { CategoriasComponent } from "../categorias-component/categorias-component";
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, Header],
+  imports: [CommonModule, Header, CarruselPrincipal, BeneficiosCompra, CategoriasComponent],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })

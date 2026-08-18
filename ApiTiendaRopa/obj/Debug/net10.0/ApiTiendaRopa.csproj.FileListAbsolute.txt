@@ -67,3 +67,4 @@ C:\Users\User\Desktop\Proyecto_TiendaRopa\ApiTiendaRopa\obj\Debug\net10.0\ApiTie
 C:\Users\User\Desktop\Proyecto_TiendaRopa\ApiTiendaRopa\obj\Debug\net10.0\ApiTiendaRopa.genruntimeconfig.cache
 C:\Users\User\Desktop\Proyecto_TiendaRopa\ApiTiendaRopa\obj\Debug\net10.0\ref\ApiTiendaRopa.dll
 C:\Users\User\Desktop\Proyecto_TiendaRopa\ApiTiendaRopa\bin\Debug\net10.0\ApiTiendaRopa.staticwebassets.runtime.json
+C:\Users\User\Desktop\Proyecto_TiendaRopa\ApiTiendaRopa\obj\Debug\net10.0\ApiTiendaRopa.sourcelink.json

@@ -19,6 +19,7 @@ export class Login {
   correo: string = '';
   contrasena: string = '';
   errorMensaje: string = '';
+  mostrarContrasena: boolean = false;
 
   iniciarSesion(): void {
     if (!this.correo || !this.contrasena) {

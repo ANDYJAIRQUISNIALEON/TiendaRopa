@@ -61,8 +61,6 @@ namespace ApiTiendaRopa.Controllers
         [HttpPost("subir-imagen/{id}")]
         public async Task<IActionResult> SubirImagen(int id, IFormFile archivo)
         {
-            Console.WriteLine("===== ENTRO A SUBIR IMAGEN =====");
-
             if (archivo == null || archivo.Length == 0)
                 return BadRequest(new { mensaje = "No se envió ninguna imagen" });
 
@@ -73,21 +71,15 @@ namespace ApiTiendaRopa.Controllers
                 "wwwroot",
                 "imagenes");
 
-            Console.WriteLine("Carpeta: " + rutaCarpeta);
-
             if (!Directory.Exists(rutaCarpeta))
                 Directory.CreateDirectory(rutaCarpeta);
 
             var rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
 
-            Console.WriteLine("Ruta completa: " + rutaCompleta);
-
             using (var stream = new FileStream(rutaCompleta, FileMode.Create))
             {
                 await archivo.CopyToAsync(stream);
             }
-
-            Console.WriteLine("Imagen guardada correctamente.");
 
             _service.ActualizarImagen(id, nombreArchivo);
 

@@ -1,0 +1,40 @@
+<div class="contenedor-productos" id="ofertas">
+  <h2 class="titulo-seccion">OFERTAS</h2>
+
+  <div *ngIf="errorMensaje" class="alert alert-light border text-center">
+    {{ errorMensaje }}
+  </div>
+
+  <div class="carrusel-wrapper">
+    <button class="flecha flecha-izquierda" (click)="moverCarrusel(-1)" aria-label="Anterior">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <div class="carrusel-productos" #carrusel>
+      <div class="tarjeta-producto" *ngFor="let producto of productos">
+
+        <div class="imagen-contenedor">
+          <img
+            *ngIf="producto.imagenUrl"
+            [src]="obtenerUrlImagen(producto.imagenUrl)"
+            [alt]="producto.nombre"
+          />
+          <div *ngIf="!producto.imagenUrl" class="sin-imagen">
+            Sin imagen
+          </div>
+        </div>
+
+        <div class="info-producto">
+          <h5>{{ producto.nombre }}</h5>
+          <p class="descripcion">{{ producto.descripcion }}</p>
+          <p class="precio">{{ producto.precio | currency }}</p>
+        </div>
+
+      </div>
+    </div>
+
+    <button class="flecha flecha-derecha" (click)="moverCarrusel(1)" aria-label="Siguiente">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </div>
+</div>

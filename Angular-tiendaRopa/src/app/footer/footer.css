@@ -1,0 +1,109 @@
+.footer-roarleon {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  padding: 70px 60px 0;
+  overflow: hidden;
+  margin-top: 60px;
+}
+
+.footer-contenido {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-bottom: 50px;
+}
+
+/* Columna marca */
+.footer-marca .footer-logo {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  margin-bottom: 16px;
+}
+
+.footer-descripcion {
+  color: #9a9a9a;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 280px;
+  margin-bottom: 20px;
+}
+
+.footer-redes {
+  display: flex;
+  gap: 16px;
+  font-size: 17px;
+}
+
+.footer-redes i {
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+/* Columnas de enlaces */
+.footer-titulo {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 22px;
+}
+
+.footer-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-lista li {
+  color: #9a9a9a;
+  font-size: 14px;
+  line-height: 2.4;
+}
+
+/* Línea divisoria */
+.footer-linea {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* Franja inferior */
+.footer-inferior {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 22px 0;
+  font-size: 12.5px;
+  color: #7a7a7a;
+  letter-spacing: 0.5px;
+}
+.footer-redes i{
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-roarleon {
+    padding: 50px 24px 0;
+  }
+
+  .footer-contenido {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .footer-marca {
+    grid-column: span 2;
+  }
+
+  .footer-inferior {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}

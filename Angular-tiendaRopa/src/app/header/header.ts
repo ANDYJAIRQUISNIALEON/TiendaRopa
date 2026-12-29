@@ -20,12 +20,35 @@ export class Header implements OnInit, OnDestroy {
   textoActual = '';
   private intervalId: any;
 
+    // ===== NUEVO: secciones del mega menú =====
+  secciones = [
+    { nombre: 'MUJER', ruta: 'mujer',
+      imagenes: ['img1/mujer1.jpg', 'img1/mujer2.jpg'],
+      categorias: ['Blusas', 'Jeans', 'Vestidos'] },
+    { nombre: 'HOMBRE', ruta: 'hombre',
+      imagenes: ['img1/hombre1.jpg', 'img1/hombre2.jpg'],
+      categorias: ['Boxers', 'Medias', 'Camisetas', 'Camisas', 'Jeans', 'Pantalones', 'Shorts', 'Chompas', 'Zapatos'] },
+    { nombre: 'JÓVENES', ruta: 'jovenes',
+      imagenes: ['img1/joven1.jpg', 'img1/joven2.jpg'],
+      categorias: ['Hoodies', 'Jeans'] },
+    { nombre: 'NIÑOS', ruta: 'ninos',
+      imagenes: ['img1/nino1.jpg', 'img1/nino2.jpg'],
+      categorias: ['Camisetas', 'Shorts'] }
+  ];
+  buscadorAbierto = false;
+frecuentes = ['Camisetas', 'Jeans', 'Boxers', 'Zapatos', 'Vestidos'];
+
+abrirBuscador(campo: HTMLInputElement): void {
+  this.buscadorAbierto = true;
+  setTimeout(() => campo.focus(), 300);  // pone el cursor listo para escribir
+}
+
   ngOnInit(): void {
     this.textoActual = this.textos[0];
 
     this.intervalId = setInterval(() => {
       this.animarCambio();
-    }, 2000);
+    }, 5000);
   }
 
   private animarCambio(): void {
@@ -52,4 +75,7 @@ export class Header implements OnInit, OnDestroy {
       clearInterval(this.intervalId);
     }
   }
+  irArriba(): void {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 }

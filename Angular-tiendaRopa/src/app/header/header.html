@@ -1,3 +1,8 @@
+<link
+  href="https://fonts.googleapis.com/css2?family=Italiana&family=Cinzel:wght@700&family=Cormorant+Garamond:wght@700&family=Bodoni+Moda:wght@700&family=Prata&family=Marcellus&family=Tenor+Sans&family=Forum&family=Bellefair&family=Gilda+Display&family=Playfair+Display:wght@700&display=swap"
+  rel="stylesheet"
+/>
+
 <!-- header.html -->
 <div class="barra-descuento">
   <div class="barra-iconos">
@@ -8,28 +13,65 @@
   <div class="barra-texto">
     <p [innerHTML]="textoActual"></p>
   </div>
-<div class="barra-espacio">
-  <a href="tel:0987008075" class="contacto-link">
-    <p>CONTACTO: +593 987008075</p>
-  </a>
-</div>
-</div>
-
-
-<div class="logo">
-  <h1>R O A R L E O N</h1>
+  <div class="barra-espacio">
+    <a href="https://wa.me/593987008075" class="contacto-link">
+      <p>CONTACTO: +593 987008075</p>
+    </a>
+  </div>
 </div>
 
-<div class="iconos-acciones">
-  <i class="bi bi-search"></i>
-  <i class="bi bi-person" routerLink="/login"></i>
-</div>
+<a routerLink="/" class="logo">
+  <img src="img1/roar-logo.png" alt="ROARLEON" />
+</a>
 
 <nav class="menu-navegacion">
-  <a href="#">INICIO</a>
-  <a href="#">MUJER</a>
-  <a href="#">HOMBRE</a>
-  <a href="#">JÓVENES</a>
-  <a href="#">NIÑOS</a>
-  <a href="#" class="ofertas">OFERTAS</a>
+  <a routerLink="/" (click)="irArriba()">INICIO</a>
+
+  <!-- crea MUJER, HOMBRE, JÓVENES y NIÑOS desde el array del .ts -->
+  @for (seccion of secciones; track seccion.ruta) {
+    <div class="item-menu">
+      <a>{{ seccion.nombre }}</a>
+      <div class="mega-menu">
+        <div class="mega-categorias">
+          <h4>{{ seccion.nombre }}</h4>
+          <div class="lista-categorias">
+            @for (categoria of seccion.categorias; track categoria) {
+              <a [routerLink]="['/', seccion.ruta, categoria.toLowerCase()]">{{ categoria }}</a>
+            }
+          </div>
+        </div>
+
+        <div class="mega-imagenes">
+          @for (imagen of seccion.imagenes; track imagen) {
+            <img [src]="imagen" [alt]="seccion.nombre" />
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <a href="#ofertas" class="ofertas">OFERTAS</a>
+
+  <div class="iconos-acciones">
+    <i class="bi bi-search" (click)="abrirBuscador(campoBuscar)"></i>
+    <i class="bi bi-person" routerLink="/login"></i>
+    <i class="bi bi-bag" routerLink="/carrito"></i>
+  </div>
 </nav>
+<!-- fondo oscuro: clic afuera cierra -->
+<div class="fondo-buscador" [class.abierto]="buscadorAbierto"
+     (click)="buscadorAbierto = false"></div>
+
+<!-- panel derecho -->
+<aside class="panel-buscador" [class.abierto]="buscadorAbierto">
+  <div class="barra-buscar">
+    <i class="bi bi-search"></i>
+    <input #campoBuscar type="text" placeholder="Buscar">
+    <i class="bi bi-x-lg" (click)="buscadorAbierto = false"></i>
+  </div>
+
+  <h5>BÚSQUEDAS MÁS FRECUENTES</h5>
+  @for (item of frecuentes; track item) {
+    <p>{{ item }}</p>
+  }
+</aside>

@@ -19,10 +19,6 @@ export class PedidoService {
         return this.http.get<Pedido>(`${this.apiUrl}/${id}`);
     }
 
-    obtenerPedidosPorUsuario(idUsuario: number): Observable<Pedido[]> {
-        return this.http.get<Pedido[]>(`${this.apiUrl}/usuario/${idUsuario}`);
-    }
-
     crearPedido(pedido: Omit<Pedido, 'id'>): Observable<{ mensaje: string, id: number }> {
         return this.http.post<{ mensaje: string, id: number }>(this.apiUrl, pedido);
     }

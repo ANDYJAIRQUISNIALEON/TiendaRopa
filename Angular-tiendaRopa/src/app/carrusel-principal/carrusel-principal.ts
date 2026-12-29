@@ -21,7 +21,7 @@ export class CarruselPrincipal implements OnInit, OnDestroy {
   private intervalId: any;
 
   ngOnInit(): void {
-    this.intervalId = setInterval(() => this.siguiente(), 4000);
+    this.intervalId = setInterval(() => this.siguiente(), 6000);
   }
 
   siguiente(): void {

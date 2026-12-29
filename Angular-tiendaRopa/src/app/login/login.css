@@ -42,8 +42,11 @@
 }
 
 .sidebar-frase p {
-  color: white;
+  color: #D4AF37;
+  font-style: italic;
+  font-weight: 500;
 }
+
 
 .sidebar-boton {
   margin-bottom: 0;
